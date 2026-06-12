@@ -1,0 +1,18 @@
+{% extends "caloryApp/base.html" %}
+
+{% block content %}
+<section class="auth-wrap">
+    <div class="panel">
+        <h1>Registration</h1>
+        <p>Create an account to save your calorie requirement and daily food entries.</p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="button-row">
+                <button class="button" type="submit">Register</button>
+                <a href="{% url 'login' %}">Already registered?</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

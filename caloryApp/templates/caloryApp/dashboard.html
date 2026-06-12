@@ -1,0 +1,67 @@
+{% extends "caloryApp/base.html" %}
+
+{% block content %}
+<h1>Dashboard</h1>
+<p>{{ today|date:"F j, Y" }}</p>
+
+<section class="stats">
+    <div class="stat">
+        <span>Required calories</span>
+        <strong>{% if profile %}{{ profile.required_calories }}{% else %}0{% endif %}</strong>
+    </div>
+    <div class="stat">
+        <span>Consumed today</span>
+        <strong>{{ consumed_today }}</strong>
+    </div>
+    <div class="stat">
+        <span>Remaining</span>
+        <strong>{{ remaining_calories }}</strong>
+    </div>
+</section>
+
+<div class="guideline">{{ guideline }}</div>
+
+<section class="dashboard-grid">
+    <div class="panel">
+        <h2>Your Details</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ profile_form.as_p }}
+            <button class="button" type="submit" name="save_profile">Calculate Calories</button>
+        </form>
+    </div>
+
+    <div class="panel">
+        <h2>Add Consumed Calories</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ calorie_form.as_p }}
+            <button class="button" type="submit" name="add_calorie">Add Item</button>
+        </form>
+    </div>
+</section>
+
+<section class="panel" style="margin-top: 20px;">
+    <h2>Today's Food Log</h2>
+    {% if todays_entries %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Calories</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for entry in todays_entries %}
+                    <tr>
+                        <td>{{ entry.item_name }}</td>
+                        <td>{{ entry.calorie_consumed }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No consumed calories added today.</p>
+    {% endif %}
+</section>
+{% endblock %}

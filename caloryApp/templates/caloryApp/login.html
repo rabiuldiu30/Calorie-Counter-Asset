@@ -1,0 +1,18 @@
+{% extends "caloryApp/base.html" %}
+
+{% block content %}
+<section class="auth-wrap">
+    <div class="panel">
+        <h1>Login</h1>
+        <p>Use your username or email address with your password.</p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="button-row">
+                <button class="button" type="submit">Login</button>
+                <a href="{% url 'register' %}">Create account</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
